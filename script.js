@@ -95,3 +95,7 @@ function calculate() {
     document.getElementById("result").textContent = "Result: " + result;
     document.getElementById("result").hidden=false;
 }
+
+function checkAnswer(answer, variable) {
+
+}
