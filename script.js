@@ -97,5 +97,29 @@ function calculate() {
 }
 
 function checkAnswer(answer, variable) {
+    let userAnswer = "";
+    let problemVariable = "";
+    let correctAnswer = 0;
+    if (variable === "work")
+    {
+        problemVariable = "Close! rember to use the formula W = F * d * cos(θ)";
+    }
+    else if (variable === "force")
+    {
+        problemVariable = "Close! rember to use the formula F = W / (d * cos(θ))";
+    }
+    else if (variable === "distance")
+    {
+        problemVariable = "Close! rember to use the formula d = W / (F * cos(θ))";
+    }
+    else if (variable === "angle")
+    {
+        problemVariable = "Close! rember to use the formula θ = arccos(W / (F * d))";
+    }
+
+    if (answer == 1) 
+    {
+        userAnswer = "hi";
+    }
 
 }
