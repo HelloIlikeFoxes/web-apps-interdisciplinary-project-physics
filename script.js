@@ -96,30 +96,41 @@ function calculate() {
     document.getElementById("result").hidden=false;
 }
 
-function checkAnswer(answer, variable) {
-    let userAnswer = "";
-    let problemVariable = "";
-    let correctAnswer = 0;
-    if (variable === "work")
-    {
-        problemVariable = "Close! rember to use the formula W = F * d * cos(θ)";
-    }
-    else if (variable === "force")
-    {
-        problemVariable = "Close! rember to use the formula F = W / (d * cos(θ))";
-    }
-    else if (variable === "distance")
-    {
-        problemVariable = "Close! rember to use the formula d = W / (F * cos(θ))";
-    }
-    else if (variable === "angle")
-    {
-        problemVariable = "Close! rember to use the formula θ = arccos(W / (F * d))";
-    }
+function checkAnswer(question, variable) {
+    document.getElementById("answer1").hidden=false;
+    
+    // Define hints for each variable 
+    const hints = {
+       work: "Close! Remember to use the formula W = F * d * cos(θ)",
+       force: "Close! Remember to use the formula F = W / (d * cos(θ))",
+       distance: "Close! Remember to use the formula d = W / (F * cos(θ))",
+       angle: "Close! Remember to use the formula θ = arccos(W / (F * d))"
+   };
+  
+   // Define correct answers for each question
+    const answers = {
+       1: 43.301
+        
+    };
 
-    if (answer == 1) 
-    {
-        userAnswer = "hi";
-    }
+    const correctAnswer = answers[question];
+    const userInput = document.querySelector(`#userAnswer${question}`).value;
+    const userAnswer = parseFloat(userInput);
+    const feedbackEl = document.querySelector(`#answer${question}`);
 
+    feedbackEl.hidden = false;
+  
+    if (isNaN(userAnswer)) {
+       feedbackEl.textContent = "Please enter a number first.";
+       feedbackEl.style.color = "orange";
+       return;
+    }
+  
+    if (Math.abs(userAnswer - correctAnswer) <= 0.05) {
+       feedbackEl.textContent = "Correct! Good job!";
+       feedbackEl.style.color = "green";
+    } else {
+       feedbackEl.textContent = hints[variable] || "Incorrect, try again!";
+       feedbackEl.style.color = "red";
+    }
 }
